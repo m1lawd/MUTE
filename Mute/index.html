@@ -6,19 +6,19 @@
 
     <title>Mute</title>
 
-    <!-- Font Awesome -->
+    <!-- FONT AWESOME -->
     <script
       src="https://kit.fontawesome.com/6beeba20de.js"
       crossorigin="anonymous"
     ></script>
 
-    <!-- Main CSS -->
+    <!-- STYLESHEET -->
     <link rel="stylesheet" href="css/main.css" />
   </head>
 
   <body>
+    <!-- SIDEBAR -->
     <aside class="sidebar">
-      <!-- COLLAPSE BUTTON -->
       <button
         class="sidebar__toggle"
         aria-label="Collapse sidebar"
@@ -35,20 +35,25 @@
         <span class="sidebar__label">Mute</span>
       </div>
 
-      <!-- MAIN NAVIGATION -->
+      <!-- NAVIGATION -->
       <nav class="sidebar__nav" id="sidebar-navigation">
-        <a class="nav-item nav-item--active" href="#" aria-current="page">
+        <a
+          class="nav-item nav-item--active"
+          href="#library"
+          data-page-link="library"
+          aria-current="page"
+        >
           <i class="fa-solid fa-book-open"></i>
           <span class="sidebar__label">Library</span>
         </a>
 
-        <a class="nav-item" href="#">
+        <a class="nav-item" href="#explore" data-page-link="explore">
           <i class="fa-solid fa-compass"></i>
           <span class="sidebar__label">Explore</span>
         </a>
       </nav>
 
-      <!-- BOTTOM ACTIONS -->
+      <!-- BOTTOM SECTION -->
       <div class="sidebar__bottom">
         <a class="nav-item" href="#">
           <i class="fa-solid fa-gear"></i>
@@ -64,7 +69,85 @@
       </div>
     </aside>
 
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- LIBRARY PAGE -->
+      <section class="page page--active" data-page="library">
+        <div class="library-empty-state">
+          <h1>Start building your library.</h1>
+
+          <p>Discover podcasts and save your favorites here.</p>
+
+          <button class="library-empty-state__signup" type="button">
+            Sign up
+          </button>
+        </div>
+      </section>
+
+      <!-- EXPLORE PAGE -->
+      <section class="page" data-page="explore">
+        <div class="explore-page">
+          <!-- HEADER -->
+          <header class="explore-page__header">
+            <div class="explore-page__heading">
+              <h1>Explore</h1>
+              <p>Find your next favorite podcast.</p>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="explore-search" role="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              <input
+                type="search"
+                id="podcast-search"
+                placeholder="Search podcasts..."
+                autocomplete="off"
+                aria-label="Search podcasts"
+              />
+
+              <button
+                class="explore-search__clear"
+                id="search-clear"
+                type="button"
+                aria-label="Clear search"
+                hidden
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- PODCAST RESULTS -->
+          <section class="podcast-section">
+            <div class="podcast-section__header">
+              <h2 id="podcast-section-title">Top podcasts</h2>
+
+              <p id="podcast-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <!-- PODCAST GRID -->
+            <div class="podcast-grid" id="podcast-grid"></div>
+
+            <!-- EMPTY / ERROR MESSAGE -->
+            <div class="podcast-message" id="podcast-message" hidden></div>
+
+            <!-- RETRY BUTTON -->
+            <button
+              class="podcast-retry"
+              id="podcast-retry"
+              type="button"
+              hidden
+            >
+              Try again
+            </button>
+          </section>
+        </div>
+      </section>
+    </main>
+
     <!-- JAVASCRIPT -->
     <script src="js/sidebar.js" defer></script>
+    <script src="js/explore.js" defer></script>
   </body>
 </html>

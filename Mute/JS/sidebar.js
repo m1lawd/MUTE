@@ -8,7 +8,11 @@
 const sidebar = document.querySelector(".sidebar");
 const toggleButton = document.querySelector(".sidebar__toggle");
 
-// COLLAPSE / EXPAND
+const pageLinks = document.querySelectorAll("[data-page-link]");
+const pages = document.querySelectorAll("[data-page]");
+
+// ========================================
+// COLLAPSE / EXPAND SIDEBAR
 // ========================================
 
 if (sidebar && toggleButton) {
@@ -23,3 +27,39 @@ if (sidebar && toggleButton) {
     );
   });
 }
+
+// ========================================
+// PAGE NAVIGATION
+// ========================================
+
+pageLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const targetPage = link.dataset.pageLink;
+
+    // UPDATE ACTIVE NAV ITEM
+
+    pageLinks.forEach((item) => {
+      item.classList.remove("nav-item--active");
+      item.removeAttribute("aria-current");
+    });
+
+    link.classList.add("nav-item--active");
+    link.setAttribute("aria-current", "page");
+
+    // HIDE ALL PAGES
+
+    pages.forEach((page) => {
+      page.classList.remove("page--active");
+    });
+
+    // SHOW SELECTED PAGE
+
+    const selectedPage = document.querySelector(`[data-page="${targetPage}"]`);
+
+    if (selectedPage) {
+      selectedPage.classList.add("page--active");
+    }
+  });
+});
