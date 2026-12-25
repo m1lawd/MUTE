@@ -238,8 +238,16 @@
         </div>
       </div>
     </main>
+    <dialog class="auth" id="auth-dialog" aria-labelledby="auth-title">
+      <form method="dialog">
+        <h2 id="auth-title">Sign up to listen</h2>
+        <p>Create a free account to play episodes.</p>
+        <button value="close">Not now</button>
+      </form>
+    </dialog>
 
     <!-- JAVASCRIPT -->
+    <script src="js/auth.js" defer></script>
     <script src="js/sidebar.js" defer></script>
     <script src="js/explore.js" defer></script>
     <script src="js/player.js" defer></script>

@@ -657,6 +657,19 @@ body:has(.sidebar--collapsed) .audio-player {
     left: 0;
   }
 }
+.auth {
+  margin: auto;
+  width: min(360px, 90vw);
+  padding: 24px;
+  border: 1px solid #43464d;
+  border-radius: 16px;
+  background: #2e3035;
+  color: #f5f6f7;
+}
+.auth::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
 *,
 *::before,
 *::after {
