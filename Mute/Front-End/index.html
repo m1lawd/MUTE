@@ -148,11 +148,102 @@
       <section class="page" data-page="podcast-details">
         <div class="podcast-details" id="podcast-details-content"></div>
       </section>
+
+      <!-- GLOBAL AUDIO PLAYER -->
+      <div
+        class="audio-player audio-player--hidden"
+        id="audio-player-container"
+      >
+        <!-- AUDIO ELEMENT -->
+        <audio id="audio-element" preload="metadata"></audio>
+
+        <!-- EPISODE INFO -->
+        <div class="audio-player__episode">
+          <img
+            class="audio-player__artwork"
+            id="player-artwork"
+            src="Assets/logo.png"
+            alt=""
+          />
+
+          <div class="audio-player__info">
+            <p class="audio-player__title" id="player-title">Nothing playing</p>
+            <p class="audio-player__artist" id="player-artist">
+              Select an episode to start listening
+            </p>
+          </div>
+        </div>
+
+        <!-- PLAYER CONTROLS -->
+        <div class="audio-player__controls">
+          <div class="audio-player__buttons">
+            <button
+              class="audio-player__button"
+              id="player-previous"
+              type="button"
+              aria-label="Previous episode"
+            >
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+
+            <button
+              class="audio-player__button audio-player__button--play"
+              id="player-play"
+              type="button"
+              aria-label="Play"
+            >
+              <i class="fa-solid fa-play"></i>
+            </button>
+
+            <button
+              class="audio-player__button"
+              id="player-next"
+              type="button"
+              aria-label="Next episode"
+            >
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+          </div>
+
+          <!-- PROGRESS -->
+          <div class="audio-player__progress">
+            <span id="player-current-time">0:00</span>
+
+            <input
+              type="range"
+              id="player-progress"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Playback progress"
+            />
+
+            <span id="player-duration">0:00</span>
+          </div>
+        </div>
+
+        <!-- VOLUME -->
+        <div class="audio-player__volume">
+          <i class="fa-solid fa-volume-high"></i>
+
+          <input
+            type="range"
+            id="player-volume"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
     </main>
 
     <!-- JAVASCRIPT -->
     <script src="js/sidebar.js" defer></script>
     <script src="js/explore.js" defer></script>
+    <script src="js/player.js" defer></script>
+    <script src="js/podcast-details.js" defer></script>
     <script type="module" src="./JS/api.js"></script>
   </body>
 </html>

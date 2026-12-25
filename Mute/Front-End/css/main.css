@@ -5,7 +5,9 @@
   flex-direction: column;
   width: 260px;
   min-width: 260px;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   flex-shrink: 0;
   padding: 24px 16px;
   background-color: #26282c;
@@ -73,6 +75,10 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 .sidebar .nav-item {
   display: flex;
@@ -80,6 +86,7 @@
   gap: 12px;
   width: 100%;
   min-height: 44px;
+  flex-shrink: 0;
   padding: 0 12px;
   border-radius: 12px;
   text-decoration: none;
@@ -128,6 +135,7 @@
   gap: 8px;
   width: 100%;
   margin-top: auto;
+  flex-shrink: 0;
 }
 .sidebar__divider {
   width: 100%;
@@ -369,7 +377,7 @@
 .podcast-card__artwork {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1/1;
   overflow: hidden;
   border-radius: 12px;
   background-color: #2e3035;
@@ -470,6 +478,185 @@
     gap: 24px 12px;
   }
 }
+.audio-player--hidden {
+  display: none;
+}
+
+.audio-player {
+  position: fixed;
+  z-index: 100;
+  left: 260px;
+  right: 0;
+  bottom: 0;
+  min-height: 88px;
+  padding: 12px 24px;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.5fr) minmax(120px, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: rgba(38, 40, 44, 0.96);
+  border-top: 1px solid #43464d;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.audio-player__episode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.audio-player__artwork {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #383a40;
+}
+.audio-player__info {
+  min-width: 0;
+}
+.audio-player__title {
+  margin: 0;
+  color: #f5f6f7;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.audio-player__artist {
+  margin: 4px 0 0;
+  color: #a4a8b0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.audio-player__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+.audio-player__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.audio-player__button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #c4c7cd;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.audio-player__button:hover {
+  background: #383a40;
+  color: #f5f6f7;
+}
+.audio-player__button--play {
+  width: 40px;
+  height: 40px;
+  background: #a78bfa;
+  color: #1e1f22;
+  font-size: 16px;
+}
+.audio-player__button--play:hover {
+  background: #bca7fc;
+  color: #1e1f22;
+}
+.audio-player__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.audio-player__progress span {
+  min-width: 34px;
+  color: #a4a8b0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.audio-player__progress input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #a78bfa;
+  cursor: pointer;
+}
+.audio-player__volume {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: #a4a8b0;
+}
+.audio-player__volume input {
+  width: 100px;
+  max-width: 100%;
+  accent-color: #a78bfa;
+  cursor: pointer;
+}
+
+body:has(.sidebar--collapsed) .audio-player {
+  left: 80px;
+}
+
+.main-content {
+  padding-bottom: 104px;
+}
+
+@media (max-width: 900px) {
+  .audio-player {
+    grid-template-columns: minmax(140px, 1fr) minmax(220px, 1.5fr);
+    gap: 16px;
+  }
+  .audio-player__volume {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .audio-player {
+    left: 0;
+    padding: 10px 16px;
+    min-height: 76px;
+    grid-template-columns: 1fr auto;
+  }
+  .audio-player__artwork {
+    width: 44px;
+    height: 44px;
+  }
+  .audio-player__controls {
+    width: auto;
+  }
+  .audio-player__buttons {
+    gap: 8px;
+  }
+  .audio-player__progress {
+    display: none;
+  }
+  .audio-player__button {
+    width: 32px;
+    height: 32px;
+  }
+  .audio-player__button--play {
+    width: 38px;
+    height: 38px;
+  }
+  body:has(.sidebar--collapsed) .audio-player {
+    left: 0;
+  }
+}
 *,
 *::before,
 *::after {
@@ -478,15 +665,34 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 html {
   font-size: 100%;
 }
 
 body {
   display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   min-width: 320px;
-  min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 0;
+  overflow: hidden;
   background-color: #1e1f22;
   color: #f5f6f7;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -497,6 +703,25 @@ body {
 
 button {
   font: inherit;
+}
+
+.main-content {
+  scrollbar-width: none;
+}
+.main-content::-webkit-scrollbar {
+  display: none;
+}
+
+.main-content {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 104px;
 }
 
 @media (prefers-reduced-motion: reduce) {
