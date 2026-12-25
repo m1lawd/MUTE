@@ -10,8 +10,8 @@
 
 const APPLE_COUNTRY = "us";
 
-const APPLE_CHART_URL = `https://rss.marketingtools.apple.com/api/v2/${APPLE_COUNTRY}/podcasts/top/50/podcasts.json`;
-
+const API_BASE_URL = "http://localhost:3000";
+const TOP_PODCASTS_URL = `${API_BASE_URL}/api/podcasts/top`;
 const APPLE_SEARCH_URL = "https://itunes.apple.com/search";
 
 // SELECT ELEMENTS
@@ -80,6 +80,7 @@ function createPodcastCard(podcast) {
   const image = document.createElement("img");
 
   image.src = podcast.artwork;
+  console.log("Artwork URL:", podcast.artwork);
   image.alt = `${podcast.title} artwork`;
   image.loading = "lazy";
 
@@ -142,15 +143,19 @@ async function loadTopPodcasts() {
   setLoading("Loading podcasts...");
 
   try {
-    const response = await fetch(APPLE_CHART_URL);
+    const response = await fetch(TOP_PODCASTS_URL);
 
     if (!response.ok) {
-      throw new Error("Unable to load Apple charts.");
+      throw new Error("Unable to load top podcasts.");
     }
 
     const data = await response.json();
 
-    const results = data.feed.results || [];
+    if (!data.success) {
+      throw new Error("Backend failed to load podcasts.");
+    }
+
+    const results = data.results?.feed?.results || [];
 
     topPodcasts = results.map((podcast) => ({
       id: podcast.id,
@@ -163,7 +168,7 @@ async function loadTopPodcasts() {
 
     renderPodcasts(topPodcasts);
   } catch (error) {
-    console.error("Apple Podcasts error:", error);
+    console.error("Top Podcasts error:", error);
 
     showMessage(
       "Couldn't load podcasts. Check your connection and try again.",
@@ -171,7 +176,6 @@ async function loadTopPodcasts() {
     );
   }
 }
-
 // ========================================
 // SEARCH PODCASTS
 // ========================================
