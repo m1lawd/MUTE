@@ -6,84 +6,86 @@
 
 .sidebar {
   position: relative;
+  z-index: $z-sidebar;
 
   display: flex;
   flex-direction: column;
 
   width: $sidebar-width;
+  min-width: $sidebar-width;
   min-height: 100vh;
+
+  flex-shrink: 0;
 
   padding: $spacing-6 $spacing-4;
 
   background-color: $color-bg-surface;
-
   border-right: 1px solid $color-border-separator;
 
-  overflow: hidden;
-
-  transition: width $transition-slow;
-
+  overflow: visible;
   box-sizing: border-box;
 
+  transition:
+    width $transition-slow,
+    min-width $transition-slow;
+
+  // ======================================
   // BRAND
-  // --------------------------------------
+  // ======================================
 
   &__brand {
     display: flex;
     align-items: center;
     gap: $spacing-3;
 
-    min-height: 44px;
+    height: 36px;
+    min-height: 36px;
 
     margin-bottom: $spacing-8;
-
-    padding-right: 36px;
 
     white-space: nowrap;
   }
 
   &__logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
 
     width: 36px;
     height: 36px;
 
     flex-shrink: 0;
 
-    border-radius: $radius-md;
-
-    background-color: $color-accent;
-    color: $color-text-on-accent;
-
-    font-size: 20px;
-    font-weight: $font-weight-bold;
+    object-fit: contain;
   }
 
   &__label {
-    font-size: $font-size-body;
-    font-weight: $font-weight-semibold;
+    display: block;
 
-    color: $color-text-primary;
+    max-width: 180px;
+    min-width: 0;
 
+    overflow: hidden;
     white-space: nowrap;
 
     opacity: 1;
 
+    color: $color-text-primary;
+
     transition:
-      opacity $transition-fast,
-      width $transition-normal;
+      max-width $transition-slow,
+      opacity $transition-normal;
   }
 
-  // TOGGLE BUTTON
-  // --------------------------------------
+  // ======================================
+  // COLLAPSE BUTTON
+  // ======================================
 
   &__toggle {
     position: absolute;
 
-    top: 26px;
-    right: 12px;
+    top: 28px;
+    right: -14px;
+
+    z-index: $z-sidebar-toggle;
 
     display: flex;
     align-items: center;
@@ -94,21 +96,21 @@
 
     padding: 0;
 
-    border: none;
+    border: 1px solid $color-border-separator;
     border-radius: $radius-full;
 
-    background-color: transparent;
-
+    background-color: $color-bg-surface;
     color: $color-text-tertiary;
 
-    font-size: $icon-md;
+    font-size: 12px;
+
+    box-shadow: $shadow-sm;
 
     cursor: pointer;
 
     transition:
       background-color $transition-fast,
-      color $transition-fast,
-      transform $transition-normal;
+      color $transition-fast;
 
     &:hover {
       background-color: $color-bg-fill;
@@ -117,12 +119,13 @@
 
     &:focus-visible {
       outline: 2px solid $color-accent;
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
   }
 
-  // NAVIGATION
-  // --------------------------------------
+  // ======================================
+  // MAIN NAVIGATION
+  // ======================================
 
   &__nav {
     display: flex;
@@ -133,8 +136,9 @@
     width: 100%;
   }
 
+  // ======================================
   // NAV ITEMS
-  // --------------------------------------
+  // ======================================
 
   .nav-item {
     display: flex;
@@ -160,7 +164,9 @@
 
     transition:
       background-color $transition-fast,
-      color $transition-fast;
+      color $transition-fast,
+      gap $transition-slow,
+      padding $transition-slow;
 
     // ICON
 
@@ -170,19 +176,17 @@
       justify-content: center;
 
       width: 20px;
+      min-width: 20px;
       height: 20px;
 
       flex-shrink: 0;
 
       font-size: $icon-md;
-
-      transition: color $transition-fast;
     }
 
     // LABEL
 
     .sidebar__label {
-      color: inherit;
       font-size: inherit;
       font-weight: inherit;
     }
@@ -210,7 +214,7 @@
       }
     }
 
-    // KEYBOARD FOCUS
+    // FOCUS
 
     &:focus-visible {
       outline: 2px solid $color-accent;
@@ -218,8 +222,24 @@
     }
   }
 
+  // ======================================
+  // BOTTOM SECTION
+  // ======================================
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+
+    gap: $spacing-2;
+
+    width: 100%;
+
+    margin-top: auto;
+  }
+
+  // ======================================
   // DIVIDER
-  // --------------------------------------
+  // ======================================
 
   &__divider {
     width: 100%;
@@ -232,150 +252,85 @@
     background-color: $color-border-separator;
   }
 
-  // PROFILE
-  // --------------------------------------
+  // ======================================
+  // SIGN UP
+  // ======================================
 
-  .profile {
-    margin-top: auto;
+  .profile__signup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: $spacing-3;
 
     width: 100%;
-    padding-top: $spacing-4;
+    min-height: 44px;
 
-    border-top: 1px solid $color-border-separator;
+    padding: 0 $spacing-3;
 
-    &__button {
-      display: flex;
-      align-items: center;
+    border: 1px solid $color-border-separator;
+    border-radius: $radius-md;
 
-      gap: $spacing-3;
+    background-color: $color-bg-elevated;
+    color: $color-text-primary;
 
-      width: 100%;
-      min-height: 52px;
+    font-family: inherit;
+    font-size: $font-size-subhead;
+    font-weight: $font-weight-semibold;
 
-      padding: $spacing-2;
+    cursor: pointer;
 
-      border: none;
-      border-radius: $radius-md;
+    transition:
+      background-color $transition-fast,
+      border-color $transition-fast;
 
-      background-color: transparent;
-
-      text-align: left;
-
-      cursor: pointer;
-
-      transition: background-color $transition-fast;
-
-      &:hover {
-        background-color: $color-bg-fill;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $color-accent;
-        outline-offset: 2px;
-      }
+    i {
+      font-size: $icon-md;
     }
 
-    &__avatar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      width: 36px;
-      height: 36px;
-
-      flex-shrink: 0;
-
-      border-radius: $radius-full;
-
-      background-color: $color-bg-elevated;
-
-      color: $color-text-primary;
-
-      font-size: $font-size-footnote;
-      font-weight: $font-weight-semibold;
+    &:hover {
+      background-color: $color-bg-fill;
+      border-color: $color-border-control;
     }
 
-    &__info {
-      display: flex;
-      flex-direction: column;
-
-      gap: 2px;
-
-      flex: 1;
-
-      min-width: 0;
-    }
-
-    &__name {
-      color: $color-text-primary;
-
-      font-size: $font-size-subhead;
-      font-weight: $font-weight-semibold;
-    }
-
-    &__role {
-      color: $color-text-tertiary;
-
-      font-size: $font-size-caption;
-      font-weight: $font-weight-regular;
-    }
-
-    &__chevron {
-      flex-shrink: 0;
-
-      color: $color-text-tertiary;
-
-      font-size: $icon-sm;
-
-      transition: transform $transition-normal;
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
     }
   }
 
+  // ======================================
   // COLLAPSED STATE
-  // --------------------------------------
+  // ======================================
 
   &--collapsed {
     width: $sidebar-collapsed-width;
-
-    padding-left: $spacing-3;
-    padding-right: $spacing-3;
+    min-width: $sidebar-collapsed-width;
 
     .sidebar__brand {
       justify-content: center;
-
-      padding-right: 0;
+      gap: 0;
     }
 
     .sidebar__label {
-      display: none;
-    }
-
-    .sidebar__toggle {
-      right: 8px;
-
-      transform: rotate(180deg);
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .nav-item {
       justify-content: center;
+      gap: 0;
 
       padding-left: 0;
       padding-right: 0;
     }
 
-    .sidebar__divider {
-      width: 100%;
-    }
-
-    .profile__button {
-      justify-content: center;
+    .profile__signup {
+      gap: 0;
 
       padding-left: 0;
       padding-right: 0;
-    }
-
-    .profile__chevron {
-      display: none;
     }
   }
 }

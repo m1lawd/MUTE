@@ -18,62 +18,53 @@
 
   <body>
     <aside class="sidebar">
-      <!-- Sidebar Toggle -->
+      <!-- COLLAPSE BUTTON -->
       <button
         class="sidebar__toggle"
         aria-label="Collapse sidebar"
         aria-expanded="true"
+        aria-controls="sidebar-navigation"
         type="button"
       >
         <i class="fa-solid fa-chevron-left"></i>
       </button>
 
-      <!-- Brand -->
+      <!-- BRAND -->
       <div class="sidebar__brand">
-        <span class="sidebar__logo">M</span>
+        <img src="Assets/logo.png" alt="Mute" class="sidebar__logo" />
         <span class="sidebar__label">Mute</span>
       </div>
 
-      <!-- Navigation -->
-      <nav class="sidebar__nav">
-        <!-- Library -->
+      <!-- MAIN NAVIGATION -->
+      <nav class="sidebar__nav" id="sidebar-navigation">
         <a class="nav-item nav-item--active" href="#" aria-current="page">
           <i class="fa-solid fa-book-open"></i>
           <span class="sidebar__label">Library</span>
         </a>
 
-        <!-- Explore -->
         <a class="nav-item" href="#">
           <i class="fa-solid fa-compass"></i>
           <span class="sidebar__label">Explore</span>
         </a>
+      </nav>
 
-        <!-- Divider -->
-        <hr class="sidebar__divider" />
-
-        <!-- Settings -->
+      <!-- BOTTOM ACTIONS -->
+      <div class="sidebar__bottom">
         <a class="nav-item" href="#">
           <i class="fa-solid fa-gear"></i>
           <span class="sidebar__label">Settings</span>
         </a>
-      </nav>
 
-      <!-- Profile -->
-      <div class="profile">
-        <button class="profile__button" type="button">
-          <span class="profile__avatar">JD</span>
+        <hr class="sidebar__divider" />
 
-          <span class="sidebar__label profile__info">
-            <span class="profile__name">John Doe</span>
-            <small class="profile__role">Designer</small>
-          </span>
-
-          <i class="fa-solid fa-chevron-down profile__chevron"></i>
+        <button class="profile__signup" type="button">
+          <i class="fa-solid fa-user-plus"></i>
+          <span class="sidebar__label">Sign up</span>
         </button>
       </div>
     </aside>
 
-    <!-- Sidebar JavaScript -->
+    <!-- JAVASCRIPT -->
     <script src="js/sidebar.js" defer></script>
   </body>
 </html>
