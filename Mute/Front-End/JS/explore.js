@@ -67,9 +67,7 @@ function createPodcastCard(podcast) {
 
   card.className = "podcast-card";
 
-  card.href = podcast.url || "#";
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
+  card.href = `#podcast/${podcast.id}`;
 
   // ARTWORK
 

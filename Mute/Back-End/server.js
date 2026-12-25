@@ -48,6 +48,70 @@ app.get("/api/podcasts/top", async (req, res) => {
   }
 });
 
+// Get Podcast Details and Episodes from Apple
+app.get("/api/podcasts/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Validate podcast ID
+    if (!/^\d+$/.test(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid podcast ID",
+      });
+    }
+
+    // Build Apple Lookup URL
+    const params = new URLSearchParams({
+      id,
+      entity: "podcastEpisode",
+      limit: "50",
+      country: "us",
+    });
+
+    const url = `https://itunes.apple.com/lookup?${params}`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`Apple API Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    const results = data.results || [];
+
+    // Separate podcast information from episodes
+    const podcast = results.find(
+      (item) => item.wrapperType === "track" && item.kind === "podcast",
+    );
+
+    const episodes = results.filter(
+      (item) => item.wrapperType === "podcastEpisode",
+    );
+
+    if (!podcast) {
+      return res.status(404).json({
+        success: false,
+        message: "Podcast not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      podcast,
+      episodes,
+    });
+  } catch (error) {
+    console.error("Podcast Details Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch podcast details",
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Mute server is running on http://localhost:${PORT}`);
 });

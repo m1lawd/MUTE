@@ -29,37 +29,91 @@ if (sidebar && toggleButton) {
 }
 
 // ========================================
-// PAGE NAVIGATION
+// PAGE ROUTING
 // ========================================
 
-pageLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
+function getCurrentRoute() {
+  const hash = window.location.hash || "#library";
 
-    const targetPage = link.dataset.pageLink;
+  const podcastMatch = hash.match(/^#podcast\/(\d+)$/);
 
-    // UPDATE ACTIVE NAV ITEM
+  if (podcastMatch) {
+    return {
+      page: "podcast-details",
+      podcastId: podcastMatch[1],
+    };
+  }
 
-    pageLinks.forEach((item) => {
-      item.classList.remove("nav-item--active");
-      item.removeAttribute("aria-current");
-    });
+  const pageName = hash.slice(1);
 
-    link.classList.add("nav-item--active");
-    link.setAttribute("aria-current", "page");
+  if (["library", "explore"].includes(pageName)) {
+    return {
+      page: pageName,
+    };
+  }
 
-    // HIDE ALL PAGES
+  return {
+    page: "library",
+  };
+}
 
-    pages.forEach((page) => {
-      page.classList.remove("page--active");
-    });
+// ========================================
+// RENDER CURRENT PAGE
+// ========================================
 
-    // SHOW SELECTED PAGE
+function renderRoute() {
+  const route = getCurrentRoute();
 
-    const selectedPage = document.querySelector(`[data-page="${targetPage}"]`);
+  // HIDE ALL PAGES
 
-    if (selectedPage) {
-      selectedPage.classList.add("page--active");
+  pages.forEach((page) => {
+    page.classList.remove("page--active");
+  });
+
+  // SHOW SELECTED PAGE
+
+  const selectedPage = document.querySelector(`[data-page="${route.page}"]`);
+
+  if (!selectedPage) return;
+
+  selectedPage.classList.add("page--active");
+
+  // KEEP EXPLORE ACTIVE ON PODCAST DETAILS
+
+  const activeNavPage =
+    route.page === "podcast-details" ? "explore" : route.page;
+
+  pageLinks.forEach((link) => {
+    const isActive = link.dataset.pageLink === activeNavPage;
+
+    link.classList.toggle("nav-item--active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
     }
   });
-});
+
+  // STORE PODCAST ID
+
+  if (route.page === "podcast-details") {
+    selectedPage.dataset.podcastId = route.podcastId;
+  }
+
+  // NOTIFY OTHER SCRIPTS
+
+  window.dispatchEvent(
+    new CustomEvent("mute:routechange", {
+      detail: route,
+    }),
+  );
+}
+
+// ========================================
+// LISTEN TO URL CHANGES
+// ========================================
+
+window.addEventListener("hashchange", renderRoute);
+
+renderRoute();
