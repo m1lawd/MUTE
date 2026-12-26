@@ -1,4 +1,5 @@
 @use "tokens" as *;
+@use "player";
 
 :root {
   color-scheme: dark;
@@ -157,23 +158,7 @@ header {
   border-bottom: 1px solid $color-border-separator;
   border-radius: 0;
 }
-footer {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: $sidebar-width;
-  padding: $spacing-3 $spacing-6;
-  background: $color-bg-elevated;
-  div {
-    display: flex;
-    align-items: center;
-    gap: $spacing-3;
-    margin-top: $spacing-2;
-  }
-  audio {
-    flex: 1;
-  }
-}
+
 .collapsed {
   grid-template-columns: $sidebar-collapsed-width 1fr;
   aside em {
@@ -212,4 +197,30 @@ footer {
   * {
     transition: none !important;
   }
+}
+
+// Sidebar hover
+aside button {
+  flex-shrink: 0;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px; // 12 + 24 (آیکون) + 12 = 48، پس آیکون دقیقاً وسطه
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f6f7;
+  }
+}
+
+aside .active,
+aside .active:hover {
+  background: rgba(167, 139, 250, 0.16);
+  color: #a78bfa;
+}
+
+aside .brand:hover {
+  background: transparent;
 }
