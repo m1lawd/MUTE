@@ -1,0 +1,86 @@
+@use "tokens" as *;
+
+.player {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: $sidebar-width;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-3 $spacing-5;
+  background: rgba($color-bg-elevated, 0.82);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid $color-border-separator;
+
+  button {
+    padding: 8px 10px;
+  }
+  input[type="range"] {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    accent-color: $color-accent;
+    cursor: pointer;
+  }
+  &__info,
+  &__extra,
+  &__buttons,
+  &__progress {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+  }
+  &__info {
+    min-width: 0;
+    img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+    }
+    b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  &__buttons {
+    justify-content: center;
+    small {
+      margin-left: 2px;
+      font-size: 10px;
+    }
+  }
+  &__play {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: $color-accent;
+    color: $color-text-on-accent;
+    text-align: center;
+  }
+  &__play:hover {
+    background: $color-accent;
+    filter: brightness(1.1);
+  }
+  &__progress span {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  &__extra {
+    justify-content: flex-end;
+    input {
+      max-width: 90px;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .player {
+    grid-template-columns: 1fr 2fr;
+    &__extra {
+      display: none;
+    }
+  }
+}
