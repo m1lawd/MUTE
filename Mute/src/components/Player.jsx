@@ -9,8 +9,8 @@ import {
   faRotateRight,
   faVolumeHigh,
 } from "@fortawesome/free-solid-svg-icons";
+import { cover } from "../lib/img.js";
 
-// 125 ثانیه را به "2:05" تبدیل می‌کند
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
   const h = Math.floor(seconds / 3600);
@@ -67,7 +67,7 @@ export default function Player({ queue, onChange }) {
       />
 
       <div className="player__info">
-        <img src={episode.artworkUrl160} alt="" />
+        <img src={cover(episode.artworkUrl160, 120)} alt="" />
         <b title={episode.trackName}>{episode.trackName}</b>
       </div>
 
