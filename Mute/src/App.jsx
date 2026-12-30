@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { useStored } from "./lib/useStored.js";
+import { useLibrary } from "./lib/useLibrary.js";
 import Sidebar from "./components/Sidebar.jsx";
 import Player from "./components/Player.jsx";
 import SignUp from "./pages/SignUp.jsx";
@@ -12,13 +13,13 @@ import Settings from "./pages/Settings.jsx";
 export default function App() {
   const [session, setSession] = useState(undefined); // undefined = هنوز در حال بررسی
   const [profile, setProfile] = useState(null);
-  const [libraries, setLibraries] = useStored("mute:libraries", {});
   const [collapsed, setCollapsed] = useStored("mute:collapsed", false);
   const [page, setPage] = useState("library");
   const [show, setShow] = useState(null);
   const [queue, setQueue] = useState(null); // { episodes, index }
 
   const userId = session?.user.id;
+  const [library, setLibrary, libraryError] = useLibrary(userId);
 
   // هر وقت کاربر وارد یا خارج شود، session عوض می‌شود
   useEffect(() => {
@@ -44,8 +45,6 @@ export default function App() {
   const user =
     profile?.username ?? session.user.user_metadata.username ?? "user";
 
-  const library = libraries[userId] ?? [];
-  const setLibrary = (list) => setLibraries({ ...libraries, [userId]: list });
   const go = (name) => {
     setPage(name);
     setShow(null);
@@ -83,6 +82,7 @@ export default function App() {
         onToggle={() => setCollapsed(!collapsed)}
       />
       <main>
+        {libraryError && <p role="alert">{libraryError}</p>}
         {/* Explore پنهان می‌شود تا نتایج جستجو پاک نشوند */}
         {show && (
           <Show
