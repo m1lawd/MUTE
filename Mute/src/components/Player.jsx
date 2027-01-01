@@ -1,5 +1,7 @@
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import {
   faPlay,
   faPause,
@@ -9,13 +11,16 @@ import {
   faRotateRight,
   faVolumeHigh,
 } from "@fortawesome/free-solid-svg-icons";
+
 import { cover } from "../lib/img.js";
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
+
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = String(Math.floor(seconds % 60)).padStart(2, "0");
+
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 }
 
@@ -24,28 +29,81 @@ const speeds = [1, 1.25, 1.5, 2];
 export default function Player({ queue, onChange }) {
   const { episodes, index } = queue;
   const episode = episodes[index];
+
   const audioRef = useRef(null);
+
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState(1);
   const [volume, setVolume] = useState(1);
 
+  if (!episode) return null;
+
+  // PLAY / PAUSE
   const toggle = () => {
     const audio = audioRef.current;
-    if (audio.paused) audio.play();
-    else audio.pause();
+
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.play().catch((error) => {
+        console.error("Playback failed:", error);
+      });
+    } else {
+      audio.pause();
+    }
   };
-  const skip = (seconds) => (audioRef.current.currentTime += seconds);
 
-  function changeSpeed() {
+  // SKIP
+  const skip = (seconds) => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    const nextTime = Math.max(
+      0,
+      Math.min(audio.currentTime + seconds, audio.duration || Infinity),
+    );
+
+    audio.currentTime = nextTime;
+  };
+
+  // PLAYBACK SPEED
+  const changeSpeed = () => {
     const next = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
-    audioRef.current.playbackRate = next;
-    setSpeed(next);
-  }
 
-  return (
+    if (audioRef.current) {
+      audioRef.current.playbackRate = next;
+    }
+
+    setSpeed(next);
+  };
+
+  // VOLUME
+  const changeVolume = (value) => {
+    const nextVolume = Number(value);
+
+    if (audioRef.current) {
+      audioRef.current.volume = nextVolume;
+    }
+
+    setVolume(nextVolume);
+  };
+
+  // SEEK
+  const seek = (value) => {
+    const nextTime = Number(value);
+
+    if (!audioRef.current) return;
+
+    audioRef.current.currentTime = nextTime;
+    setTime(nextTime);
+  };
+
+  return createPortal(
     <footer className="player">
+      {/* AUDIO ENGINE */}
       <audio
         ref={audioRef}
         src={episode.episodeUrl}
@@ -57,88 +115,110 @@ export default function Player({ queue, onChange }) {
           setTime(0);
           setDuration(0);
         }}
-        onLoadedMetadata={(e) => {
-          e.target.playbackRate = speed;
-          e.target.volume = volume;
-          setDuration(e.target.duration);
+        onLoadedMetadata={(event) => {
+          event.target.playbackRate = speed;
+          event.target.volume = volume;
+          setDuration(event.target.duration);
         }}
-        onTimeUpdate={(e) => setTime(e.target.currentTime)}
-        onEnded={() => index < episodes.length - 1 && onChange(index + 1)}
+        onTimeUpdate={(event) => {
+          setTime(event.target.currentTime);
+        }}
+        onEnded={() => {
+          if (index < episodes.length - 1) {
+            onChange(index + 1);
+          }
+        }}
       />
 
+      {/* EPISODE INFO */}
       <div className="player__info">
-        <img src={cover(episode.artworkUrl160, 120)} alt="" />
-        <b title={episode.trackName}>{episode.trackName}</b>
+        <img
+          className="player__artwork"
+          src={cover(episode.artworkUrl160, 120)}
+          alt=""
+        />
+
+        <div className="player__metadata">
+          <div className="player__title-viewport">
+            <b title={episode.trackName}>{episode.trackName}</b>
+          </div>
+        </div>
       </div>
 
-      <div className="player__center">
-        <div className="player__buttons">
-          <button
-            disabled={index === 0}
-            onClick={() => onChange(index - 1)}
-            aria-label="Previous episode"
-          >
-            <FontAwesomeIcon icon={faBackwardStep} />
-          </button>
-          <button onClick={() => skip(-15)} aria-label="Back 15 seconds">
-            <FontAwesomeIcon icon={faRotateLeft} />
-            <small>15</small>
-          </button>
-          <button
-            className="player__play"
-            onClick={toggle}
-            aria-label={playing ? "Pause" : "Play"}
-          >
-            <FontAwesomeIcon icon={playing ? faPause : faPlay} />
-          </button>
-          <button onClick={() => skip(30)} aria-label="Forward 30 seconds">
-            <FontAwesomeIcon icon={faRotateRight} />
-            <small>30</small>
-          </button>
-          <button
-            disabled={index === episodes.length - 1}
-            onClick={() => onChange(index + 1)}
-            aria-label="Next episode"
-          >
-            <FontAwesomeIcon icon={faForwardStep} />
-          </button>
-        </div>
-        <div className="player__progress">
-          <span>{formatTime(time)}</span>
+      {/* PLAYBACK CONTROLS */}
+      <div className="player__controls">
+        <button
+          className="player__speed"
+          onClick={changeSpeed}
+          aria-label={`Playback speed ${speed} times`}
+        >
+          {speed}×
+        </button>
+
+        <button onClick={() => skip(-15)} aria-label="Back 15 seconds">
+          <FontAwesomeIcon icon={faRotateLeft} />
+          <small>15</small>
+        </button>
+
+        <button
+          className="player__play"
+          onClick={toggle}
+          aria-label={playing ? "Pause" : "Play"}
+        >
+          <FontAwesomeIcon icon={playing ? faPause : faPlay} />
+        </button>
+
+        <button onClick={() => skip(30)} aria-label="Forward 30 seconds">
+          <FontAwesomeIcon icon={faRotateRight} />
+          <small>30</small>
+        </button>
+      </div>
+
+      {/* RIGHT CONTROLS */}
+      <div className="player__extra">
+        <button aria-label="Episode information">
+          <span>ⓘ</span>
+        </button>
+
+        <button aria-label="Episode list">
+          <span>☷</span>
+        </button>
+
+        <div className="player__volume">
+          <FontAwesomeIcon icon={faVolumeHigh} />
+
           <input
             type="range"
             min="0"
-            max={duration || 0}
-            value={time}
-            aria-label="Seek"
-            onChange={(e) => {
-              audioRef.current.currentTime = Number(e.target.value);
-              setTime(Number(e.target.value));
+            max="1"
+            step="0.05"
+            value={volume}
+            aria-label="Volume"
+            onChange={(event) => {
+              changeVolume(event.target.value);
             }}
           />
-          <span>{formatTime(duration)}</span>
         </div>
       </div>
 
-      <div className="player__extra">
-        <button onClick={changeSpeed} aria-label="Playback speed">
-          {speed}×
-        </button>
-        <FontAwesomeIcon icon={faVolumeHigh} />
+      {/* PROGRESS */}
+      <div className="player__progress">
+        <span>{formatTime(time)}</span>
+
         <input
           type="range"
           min="0"
-          max="1"
-          step="0.05"
-          value={volume}
-          aria-label="Volume"
-          onChange={(e) => {
-            const v = Number(e.target.value);
-            audioRef.current.volume = v;
-            setVolume(v);
+          max={duration || 0}
+          value={Math.min(time, duration || 0)}
+          aria-label="Seek"
+          onChange={(event) => {
+            seek(event.target.value);
           }}
         />
+
+        <span>{formatTime(duration)}</span>
       </div>
-    </footer>
+    </footer>,
+    document.body,
   );
 }
