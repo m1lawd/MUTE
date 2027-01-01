@@ -39,16 +39,36 @@ export default function Show({ show, library, setLibrary, onBack, onPlay }) {
         </div>
       </header>
       <p>{status}</p>
-      {episodes.map((e, i) => (
-        <button
-          key={e.trackId}
-          className="episode"
-          onClick={() => onPlay(episodes, i)}
-        >
-          ▶ {e.trackName}{" "}
-          <small>{new Date(e.releaseDate).toLocaleDateString()}</small>
-        </button>
-      ))}
+
+      <div className="episode-list">
+        {episodes.map((e, i) => (
+          <button
+            key={e.trackId}
+            className="episode"
+            dir="ltr"
+            onClick={() => onPlay(episodes, i)}
+          >
+            <div className="episode__artwork-wrap">
+              <img
+                className="episode__artwork"
+                src={cover(e.artworkUrl600 || show.art, 200)}
+                alt=""
+                loading="lazy"
+              />
+            </div>
+
+            <span className="episode__content">
+              <strong className="episode__title">
+                EP {e.trackNumber || i + 1} - {e.trackName}
+              </strong>
+
+              <small className="episode__description">
+                {e.shortDescription || e.description || show.author}
+              </small>
+            </span>
+          </button>
+        ))}
+      </div>
     </>
   );
 }

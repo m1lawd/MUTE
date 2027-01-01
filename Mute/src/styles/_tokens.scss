@@ -5,9 +5,10 @@
 // COLORS
 // ========================================
 
-$color-bg-base: #1e1f22;
+$color-bg-base: #212227;
 $color-bg-surface: #26282c;
 $color-bg-elevated: #2e3035;
+$color-bg-episode-card: #252836;
 $color-bg-fill: #383a40;
 
 $color-border-separator: #43464d;
@@ -113,3 +114,9 @@ $z-sidebar: 10;
 $z-sidebar-toggle: 20;
 $z-player: 30;
 $z-modal: 100;
+
+// PLAYER
+$color-player-bg: rgba(32, 33, 36, 0.94);
+$color-player-border: rgba(255, 255, 255, 0.16);
+$color-player-hover: rgba(255, 255, 255, 0.1);
+$color-player-muted: #85858a;
